@@ -39,7 +39,7 @@ def main(which,only=None):
         F=Film(p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']))
         pv=lambda n:f'{OUT}/{n}.jpg' if os.path.exists(f'{OUT}/{n}.jpg') else None
         S={}
-        S['hook']=lambda:F.scene('hook','/film/card.html',150,lambda g,f:g.evaluate('t=>hook(t)',f/30*.8),only=only)
+        S['hook']=lambda:F.scene('hook','/film/card.html',150,lambda g,f:g.evaluate('t=>hook(t)',f/30*.8),pre=lambda g:[(g.evaluate('()=>hook(0)'),g.wait_for_timeout(200) if 0 else time.sleep(.3),g.screenshot()) for _ in range(2)],only=only)
         def b_act(g,f):
             if f==0: g.mouse.move(760,330)
             if f<8: g.mouse.move(760+f*32,330-f*22)
