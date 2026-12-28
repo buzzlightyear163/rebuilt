@@ -75,7 +75,7 @@ export function step(dt,t){
   sun.position.set(st.x-9,17,st.z+11);sun.target.position.set(st.x,0,st.z);R.render(S,cam)
 }
 let last=performance.now(),vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(lot)
-window.__step=step;window.__set=set;window.__key=key;window.__st=st
+window.__step=step;window.__set=set;window.__key=key;window.__st=st;window.__cones=cones
 if(!location.hash.includes('still'))R.setAnimationLoop(n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(vis)step(dt,n/1000)})
 document.documentElement.dataset.ready=1
 // live numbers

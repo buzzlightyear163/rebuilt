@@ -19,7 +19,7 @@ Dead Solana coins get new sites.
 · Tag us: we pick the next one
 ```
 
-## Launch post (attach brand/launch.png, or better a screen recording)
+## Launch post (attach brand/launch-video.mp4)
 
 ```text
 79% of pump.fun coins never trade again after launch day. Everyone just launches the next one.
@@ -50,7 +50,7 @@ CA: [CA]
 The only one. Check it against the site.
 ```
 
-## After launch 1: CA and the core
+## After launch 1: CA and the core (attach brand/post1.png)
 
 ```text
 $REBUILT gives dead Solana coins a second website.
@@ -60,7 +60,7 @@ CA: [CA]
 Try it with the worst bag you own: rebuilt.fun
 ```
 
-## After launch 2: USEDCAR deep dive
+## After launch 2: USEDCAR deep dive (attach brand/post2.png)
 
 ```text
 This car is down 99.8% and it still starts.
