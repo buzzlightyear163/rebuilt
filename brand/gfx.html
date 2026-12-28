@@ -1,0 +1,14 @@
+<!doctype html><html><body style="margin:0"><canvas id="k"></canvas><script type="module">
+import '@fontsource-variable/anybody/standard.css';import '@fontsource-variable/familjen-grotesk';import {agent} from '../src/agents.js'
+const k=document.querySelector('#k'),c=k.getContext('2d'),load=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s});await document.fonts.load('900 60px "Anybody Variable"')
+const P='#ff9ec4',B='#1f35e0',I='#0d1560',G='#c6c9c8',Y='#ffe14a',ids=['usedcar','gummy','lockin','manifest','fred','shoggoth'],im=await Promise.all(ids.map(i=>load(`../src/shots/${i}.jpg`)))
+const T=(s,x,y,z,st='100%',col=B,al='left')=>{k.style.fontStretch=st;c.fontStretch=st=='125%'?'expanded':st=='75%'?'condensed':'normal';c.font=`900 ${z}px "Anybody Variable"`;c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y)}
+const tile=(i,x,y,w,h,r)=>{c.save();c.translate(x+w/2,y+h/2);c.rotate(r);c.fillStyle='#0d156040';c.fillRect(-w/2+w*.03,-h/2+w*.035,w,h);c.fillStyle=I;c.fillRect(-w/2-w*.018,-h/2-w*.018,w*1.036,h+w*.036);c.drawImage(i,-w/2,-h/2,w,h);c.restore()}
+window.go=n=>{if(n=='pfp'){k.width=k.height=1024;c.fillStyle=P;c.fillRect(0,0,1024,1024);agent(c,'builder',560,1062,8.7,{t:.16,work:1,dir:-1})}
+if(n=='banner'){k.width=3000;k.height=1200;c.fillStyle=P;c.fillRect(0,0,3000,1200);c.fillStyle=G;c.fillRect(0,960,3000,240);c.fillStyle=I;c.fillRect(0,952,3000,12)
+ T('Paste a dead coin.',930,470,128,'75%');T('Agents rebuild it.',930,615,128,'100%')
+ const w=560,h=336,xy=[[2350,330,.05],[1900+0,0,0]];tile(im[1],2330,330,560,336,.05);tile(im[5],2290,650,560,336,-.04);agent(c,'reader',1110,956,2.3,{t:1});agent(c,'writer',1420,956,2.3,{t:3,dir:1});agent(c,'designer',1740,956,2.4,{t:1})}
+if(n=='launch'){k.width=1600;k.height=900;c.fillStyle=P;c.fillRect(0,0,1600,900);T('Paste a dead coin.',70,165,92,'75%');T('Agents rebuild it.',70,268,92,'100%')
+ c.fillStyle=G;c.fillRect(0,790,1600,110);c.fillStyle=I;c.fillRect(0,784,1600,8);const w=440,h=264;[0,1,2].forEach(j=>tile(im[j],70+j*500,365,w,h,[-.03,.02,-.015][j]));[3,4,5].forEach((j,i)=>tile(im[j],95+i*500,515,w,h,[.025,-.03,.03][i]))
+ agent(c,'reader',1130,302,1.55,{t:1});agent(c,'writer',1260,302,1.5,{t:3,dir:1});agent(c,'designer',1390,302,1.6,{t:1});agent(c,'builder',1520,302,1.6,{t:.16})}
+return k.toDataURL('image/png')};document.documentElement.dataset.ready=1</script></body></html>
